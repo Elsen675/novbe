@@ -91,7 +91,7 @@ export const h6: ScenarioInput = {
     { id: 'entry', label: 'Giriş nöqtəsi tapılıb və bağlanıb', why: 'Suyu silməzdən əvvəl kranı bağlayırlar. Açıq giriş bərpa olunan serveri yenidən itirmək deməkdir.', when: { not: entryOpen }, must: false, phase: 'eradicate', skill: 'log' },
     { id: 'backup', label: 'Ehtiyat nüsxələr sağ qalıb', why: 'Hücumçu əvvəl nüsxələri silir ki, pul ödəməkdən başqa yol qalmasın.', when: { all: ['backupsLeft:FILE-01', 'backupsLeft:DB-01'] }, must: false, phase: 'contain', skill: 'decision' },
     { id: 'spread', label: 'Müştəri bazasına çatmayıb', why: 'Seqmenti vaxtında ayırmaq bir neçə saatlıq dayanma, ayırmamaq isə bütün bazanın itməsidir.', when: { not: 'happened:enc_db' }, must: false, phase: 'contain', skill: 'network' },
-    { id: 'clean', label: 'Bərpa ikinci dəfə pozulmayıb', why: 'Ən təzə nüsxə ən yaxşı nüsxə demək deyil: hücumçu o vaxt artıq içəridə ola bilərdi.', when: { not: 'happened:reencrypt' }, must: false, phase: 'recover', skill: 'endpoint' },
+    { id: 'clean', label: 'Bərpa ikinci dəfə pozulmayıb', why: 'Ən təzə nüsxə ən yaxşı nüsxə demək deyil: hücumçu o vaxt artıq içəridə ola bilərdi.', when: { not: 'happened:reencrypt' }, skipIf: { not: 'flag:restored' }, must: false, phase: 'recover', skill: 'endpoint' },
     { id: 'boss', label: 'Direktora riskləri izah etdin, pul ödənmədi', why: 'Ödəmək faylları qaytarmağa zəmanət vermir və növbəti hücuma pul verir.', when: { all: ['flag:no_pay', { not: 'flag:paid' }] }, must: false, phase: 'lessons', skill: 'decision' },
   ],
   lose: [{ when: { all: ['encrypted:FILE-01', 'encrypted:WMS-01', 'encrypted:DB-01', 'happened:wipe'] }, text: 'Bütün əsas serverlər kilidləndi və nüsxələr silindi. Şirkətin bərpa etməyə heç nəyi qalmadı.' }],

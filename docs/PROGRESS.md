@@ -13,5 +13,8 @@
 
 - Mərhələ 6: Hadisə 6, qapı bağlantıları, final növbə, ehtiyat nüsxələr
 
+- Mərhələ 7: səs, ayarlar, ekranların yoxlanması, hər növbə üçün brauzer testi (bütün alətlər açılır, konsol xətası və xarici sorğu yoxdur)
+
 ## Qalıb
-- Mərhələ 7: cila
+- Real Iris Xe noutbukda FPS ölçmək (Fasilə → "Kadr sayını (FPS) göstər", hədəf 45+)
+- Windows-da `npm install` və `npm run dev` yoxlaması (bu mühit Linux-dur)

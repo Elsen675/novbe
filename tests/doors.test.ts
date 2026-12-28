@@ -68,6 +68,13 @@ describe('Hadisə 6 tələləri', () => {
     const s = play('h6', 4, (x) => { start(x); x.act({ type: 'restore', backup: 'FILE-B' }) }, { door_web: { day: 11 } })
     expect(s.happened.has('reencrypt')).toBe(true)
   })
+  it('bərpa etməyənə "bərpa pozulmayıb" yazılmır', () => {
+    const goal = (s: Sim) => s.outcome().goals.find((g) => g.id === 'clean')!
+    expect(goal(play('h6', 4, () => undefined)).skipped).toBe(true)
+    const s = play('h6', 4, (x) => { start(x); x.act({ type: 'restore', backup: 'FILE-B' }) }, { door_web: { day: 11 } })
+    expect(goal(s).skipped).toBeFalsy()
+    expect(goal(s).ok).toBe(false)
+  })
   it('ən son nüsxə yoluxmuşdur', () => {
     const t = play('h6', 4, (x) => {
       start(x)

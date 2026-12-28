@@ -8,3 +8,6 @@
 - Məcburi məqsədlər qələbə üçündür, qalanları "yaxşı iş" kimi hesabatda görünür və bölmə 8-dəki qapıları bağlayır.
 - 60 işçinin hamısının hesabı var; 36-sının ofisdə masası var, anbardarlar və sürücülər telefonla danışır.
 - Playwright 1.63.0-a bərkidilib (inkişaf mühitindəki brauzerlə uyğundur).
+- Server otağı "Tez keçid" siyahısında yoxdur: ora kartla açılan qapıdan piyada girilir.
+- Səslər (server uğultusu, telefon, klaviatura, xəbərdarlıq) Web Audio ilə kodda yaranır, səs faylı yoxdur.
+- Hesabatda oyunçunun heç görmədiyi işə "✓" yazılmır: məsələn, bərpa edilməyibsə, "bərpa pozulmayıb" məqsədi göstərilmir.

@@ -501,6 +501,7 @@ export class Sim {
     const r = this.restoring.get(d.id)
     this.restoring.delete(d.id)
     d.encrypted = false
+    this.flags.add('restored')
     this.log(this.t, 'backup', 'restore_completed', { host: d.id, ip: d.ip, msg: `backup=${r?.id ?? '?'} status=ok` })
     if (r?.lossData) this.change({ data: -r.lossData })
     const foothold = this.spec.foothold && check(this, this.spec.foothold)

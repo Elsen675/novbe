@@ -35,6 +35,24 @@ export const GOOD: Record<string, P> = {
     s.act({ type: 'reimage', device: a }); s.act({ type: 'reimage', device: b })
     close(s, { 'T-401': 'false', 'T-402': 'real', 'T-403': 'false' })
   },
+  h4: (s, r) => {
+    until(s, 12)
+    s.act({ type: 'rateLimit', on: true })
+    s.act({ type: 'talk', who: 'rehber', node: 'explain', person: true }); s.act({ type: 'talk', who: 'rehber', node: 'scrub', person: true })
+    s.act({ type: 'scrub', on: true })
+    until(s, 45)
+    s.act({ type: 'resetPw', user: 'webadmin' }); s.act({ type: 'killSessions', user: 'webadmin' }); s.act({ type: 'blockIp', ip: r('attIp') })
+    close(s, { 'T-501': 'real', 'T-502': 'false', 'T-503': 'false', 'T-504': 'real' })
+  },
+  h5: (s, r, p) => {
+    until(s, 20)
+    const c = s.logs.find((l) => l.ev === 'card_out')!
+    s.act({ type: 'pin', kind: 'log', key: String(c.id), t: c.t, text: 'x', ev: c.ev })
+    s.act({ type: 'preserve', device: p('u').host! })
+    s.act({ type: 'lock', user: r('u') })
+    s.act({ type: 'talk', who: 'rehber', node: 'fact', person: true }); s.act({ type: 'talk', who: r('hr'), node: 'plan', person: false })
+    close(s, { 'T-601': 'real', 'T-602': 'false', 'T-603': 'false' })
+  },
 }
 
 export function blockEverything(s: Sim) {

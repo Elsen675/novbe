@@ -9,5 +9,7 @@
 
 - Mərhələ 4: Hadisə 2 və 3, EDR, fiziki hərəkətlər
 
+- Mərhələ 5: Hadisə 4 və 5, firewall, kart logları, rəhbər dialoqları
+
 ## Qalıb
-- Mərhələ 5–7
+- Mərhələ 6–7

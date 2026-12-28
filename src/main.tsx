@@ -1,3 +1,11 @@
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/600.css'
+import '@fontsource/ibm-plex-sans/700.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/600.css'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { GAME_NAME } from './config'
-createRoot(document.getElementById('root')!).render(<h1>{GAME_NAME}</h1>)
+import { App } from './ui/App'
+import './ui/style.css'
+
+createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

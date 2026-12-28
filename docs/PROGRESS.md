@@ -5,6 +5,7 @@
 
 - Mərhələ 2: 3D ofis (`src/office`): 15–30 draw call, ~29 min üçbucaq. Real Iris Xe-də FPS ölçülməyib, inkişaf mühitində videokart yoxdur
 
+- Mərhələ 3: Hazırlıq və Hadisə 1, tiket/SIEM/poçt/hesab/xəritə/reputasiya/telefon/dəftər, təlimat, lüğət, hesabat, yaddaş, README, Playwright testi
+
 ## Qalıb
-- Mərhələ 3: hazırlıq + Hadisə 1, alətlər, təlimat, lüğət, hesabat, yaddaş, README
 - Mərhələ 4–7

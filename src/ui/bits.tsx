@@ -60,5 +60,6 @@ export function Act({ children, onClick, danger, disabled, confirm }: { children
 /** Bir IP, domen və ya hesabı başqa alətdə açmaq */
 export function Jump({ tool, arg, children }: { tool: ToolId; arg: string; children: ReactNode }) {
   const goTool = useGame((s) => s.goTool)
-  return <button className="link" onClick={() => goTool(tool, arg)}>{children}</button>
+  const inOverlay = useGame((s) => !!s.overlay)
+  return <button className="link" onClick={() => { if (inOverlay) useGame.getState().open(null); goTool(tool, arg) }}>{children}</button>
 }

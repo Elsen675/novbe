@@ -44,7 +44,7 @@ export function NetMap() {
               <h3>{NAMES[s]}{sim.cutSegs.has(s) && ' · ‖ ayrılıb'}</h3>
               <div className="nodes">{all.filter((d) => d.seg === s).map((d) => {
                 const st = visibleState(sim, d.id)
-                return <button key={d.id} className={`node ${st ? 'odd' : ''} ${q && match(d) ? 'hit' : ''} ${q && !match(d) ? 'dim' : ''} ${exact?.id === d.id ? 'sel' : ''}`} style={st ? { background: st.color } : undefined} onClick={() => goTool('map', d.id)} title={d.label}>
+                return <button key={d.id} className={`node ${st ? 'odd' : ''} ${q && match(d) ? 'hit' : ''} ${q && !exact && !match(d) ? 'dim' : ''} ${exact?.id === d.id ? 'sel' : ''}`} style={st ? { background: st.color } : undefined} onClick={() => goTool('map', d.id)} title={d.label}>
                   <b>{d.id}</b>{st ? <span>{st.icon} {st.text}</span> : d.kind !== 'pc' && <span>{d.label}</span>}
                 </button>
               })}</div>

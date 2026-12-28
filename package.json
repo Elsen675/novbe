@@ -12,7 +12,7 @@
     "e2e": "playwright test"
   },
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.12"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^6.0.1",

@@ -57,7 +57,7 @@ export function Siem() {
             <table className="grid logs mono"><thead><tr><th>Vaxt</th><th>Hadisə</th><th>İstifadəçi</th><th>Cihaz</th><th>IP</th><th>Təfərrüat</th></tr></thead><tbody>
               {rows.slice(0, limit).map((r) => (
                 <tr key={r.id} className={`${sel === r.id ? 'sel' : ''} ${sim.pins.some((p) => p.kind === 'log' && p.key === String(r.id)) ? 'pinned' : ''}`} onClick={() => setSel(r.id)}>
-                  <td><button className="cellbtn" onClick={() => setSel(r.id)} aria-label={`Sətri aç ${sim.clock(r.t)}`}>{sim.clock(r.t)}</button></td><td>{r.event}</td><td>{r.user}</td><td>{r.host}</td><td>{r.ip}</td><td className="msg">{r.domain ? `${r.domain} ` : ''}{r.msg}</td>
+                  <td><button className="cellbtn" onClick={() => setSel(r.id)} aria-label={`Sətri aç ${sim.clock(r.t)}`}>{sim.clock(r.t)}</button></td><td>{r.event}</td><td>{r.user}</td><td>{r.host}</td><td>{r.ip}</td><td className="msg">{r.domain && !r.msg.includes(r.domain) ? `${r.domain} ` : ''}{r.msg}</td>
                 </tr>
               ))}
             </tbody></table>

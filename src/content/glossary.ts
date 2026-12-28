@@ -30,7 +30,7 @@ export const GLOSSARY: Term[] = [
   t('c2', 'İdarəetmə serveri', 'Command and Control (C2)', 'Hücumçunun [[malware|zərərli proqrama]] əmr göndərdiyi server.', 'Yoluxmuş kompüter ona müntəzəm qoşulur.'),
   t('isolate', 'Təcrid', 'Isolation / Containment', 'Cihazı şəbəkədən ayırmaq, amma işlək saxlamaq.', 'Xəstəni ayrı otağa keçirmək kimi.'),
   t('reimage', 'Təmiz quraşdırma', 'Reimage', 'Kompüterin sistemini silib sıfırdan qurmaq.', 'Yalnız proqramı silmək çatmayanda edilir.'),
-  t('quarantine', 'Karantin', 'Quarantine', 'Faylı açıla bilməyən yerə köçürmək. Silinmir, dəlil kimi qalır.', 'Şübhəli qutunu bağlı otağa qoymaq.'),
+  t('quarantine', 'Karantin', 'Quarantine', 'Faylı açıla bilməyən yerə köçürmək. Silinmir, [[evidence|dəlil]] kimi qalır.', 'Şübhəli qutunu bağlı otağa qoymaq.'),
   t('memory', 'Yaddaş dəlili', 'Memory Forensics', 'Kompüter işləyərkən yaddaşda olan izlər. Söndürəndə itir.', 'İşləyən gizli proqramın kimə qoşulduğu.'),
   t('lateral', 'Yayılma', 'Lateral Movement', 'Hücumçunun bir kompüterdən qonşu kompüterə keçməsi.', 'Mühasibin kompüterindən fayl serverinə keçmək.'),
   t('firewall', 'Firewall', 'Firewall', 'Şəbəkənin qapıçısı: hansı əlaqənin keçəcəyinə qaydalarla qərar verir.', 'Bir ünvandan gələn bütün sorğuları bağlamaq.'),

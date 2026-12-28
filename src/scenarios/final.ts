@@ -1,0 +1,116 @@
+import type { Cond, ScenarioInput } from '../sim/schema'
+
+const A = 'eq:{variant}:hesab', B = 'eq:{variant}:proses', V = 'eq:{variant}:teref'
+const stopped: Cond = { any: [
+  { all: [A, 'credsDead:{victim}', { not: 'hostileSession:{victim}' }] },
+  { all: [B, { any: ['offline:{victim.host}', 'reimaged:{victim.host}', { not: 'procAlive:z1' }] }] },
+  { all: [V, 'credsDead:tex.servis', { not: 'hostileSession:tex.servis' }] },
+] }
+
+export const final: ScenarioInput = {
+  id: 'final', order: 7, day: 20, title: 'Sakit növbə', level: 'Final', startHour: 10, minutes: 100, playbook: null,
+  brief: 'Bu gün sakit görünür: xırda tiketlər, heç bir qırmızı siqnal. Mən iclasdayam, növbə tam sənindir. Qovluğu açmağa da ehtiyac yoxdur, hamısını artıq bilirsən.',
+  cast: {
+    variant: { pick: 'from', list: ['hesab', 'proses', 'teref'] },
+    victim: { pick: 'user', dept: ['Mühasibatlıq', 'Satınalma', 'Logistika'] }, a: { pick: 'user', dept: ['Satış'] }, b: { pick: 'user', dept: ['Logistika'] }, c: { pick: 'user', dept: ['Marketinq'] }, d: { pick: 'user', dept: ['Kadrlar'] }, e: { pick: 'user', dept: ['Satış'] }, it: { pick: 'user', dept: ['İT'] },
+    attIp: { pick: 'ip' }, c2: { pick: 'ip' }, newIp: { pick: 'ip' }, hotel: { pick: 'ip' }, mal: { pick: 'hash' }, tool: { pick: 'hash' },
+    dom: { pick: 'from', list: ['foto-duzelis.example', 'pdf-goster.example', 'serif-yukle.example'] }, exe: { pick: 'from', list: ['foto-komek.exe', 'pdf-komek.exe', 'serif-komek.exe'] },
+  },
+  noise: { web: 1.5 },
+  events: [
+    // --- həqiqi hücum: üç variantdan biri ---
+    { id: 'a_in', type: 'login', at: -31, jitter: 5, hostile: true, user: '{victim}', service: 'mail', target: 'MAIL-01', ip: '{attIp}', stolen: true, session: 'x1', geo: 'xarici, ilk dəfə', agent: 'Browser/Linux', when: A, truth: 'Köhnə sızıntıdan tapılan parolla poçta girildi' },
+    { id: 'a_rule', type: 'log', at: 13, jitter: 2, hostile: true, source: 'mail', event: 'inbox_rule_created', user: '{victim}', host: 'MAIL-01', ip: '{attIp}', msg: 'rule="forward all to arxiv.99@poct-qutusu.example"', via: { session: 'x1' }, when: A, truth: 'Bütün məktubların surəti kənara göndərilməyə başladı', meters: { data: -8 } },
+    { id: 'a_back', type: 'login', at: 40, repeat: { every: 15, count: 3 }, hostile: true, user: '{victim}', service: 'mail', target: 'MAIL-01', ip: '{attIp}', stolen: true, session: 'x2', geo: 'xarici, ilk dəfə', agent: 'Browser/Linux', when: A },
+    { type: 'ticket', at: 15, ticket: 'T-809', prio: 'P4', real: true, title: 'Poçt qutusunda yeni qayda', body: 'Avtomatik siqnal: {victim} hesabında yeni yönləndirmə qaydası yaradılıb.', when: 'happened:a_rule' },
+    { id: 'b_proc', type: 'proc', at: -27, jitter: 3, hostile: true, device: '{victim.host}', proc: 'z1', name: '{exe}', parent: '{victim.host}/browser.exe', cmd: '{exe} --hidden', path: 'C:\\Users\\{victim}\\Downloads\\{exe}', user: '{victim}', hash: '{mal}', signed: false, when: B, truth: 'İşçi pulsuz proqram yükləyib açdı, içində gizli hissə var idi' },
+    { type: 'infect', at: -23, hostile: true, device: '{victim.host}', when: B },
+    { id: 'b_beacon', type: 'net', at: -22, repeat: { every: 7, count: 17, jitter: 0.2 }, hostile: true, device: '{victim.host}', user: '{victim}', dst: '{c2}', domain: '{dom}', port: 443, proc: 'z1', via: { proc: 'z1' }, when: B, truth: 'Proqram hər 7 dəqiqədən bir kənara xəbər göndərdi' },
+    { type: 'ticket', at: 15, ticket: 'T-809', prio: 'P4', real: true, title: 'Kompüter yavaşdır', body: '{victim.name}: "Səhərdən kompüterim ləngdir, ventilyatoru dayanmır. Vaxtınız olanda baxın, tələsik deyil."', when: B },
+    { id: 'c_in', type: 'login', at: 9, jitter: 2, hostile: true, user: 'tex.servis', service: 'vpn', target: 'DC-01', ip: '{attIp}', stolen: true, session: 'y1', geo: 'xarici, ilk dəfə', agent: 'VPN client/Linux', when: V, truth: 'Təchizatçının oğurlanmış hesabı ilə VPN-ə girildi' },
+    { id: 'c_read', type: 'log', at: 34, jitter: 3, hostile: true, source: 'server', event: 'db_export', user: 'tex.servis', host: 'DB-01', ip: '{attIp}', msg: 'table=kartlar rows="9 400" format=csv', via: { session: 'y1' }, when: V, truth: 'Bazadan ödəniş məlumatları çıxarıldı', meters: { data: -12 } },
+    { id: 'c_back', type: 'login', at: 42, repeat: { every: 14, count: 3 }, hostile: true, user: 'tex.servis', service: 'vpn', target: 'DC-01', ip: '{attIp}', stolen: true, session: 'y2', geo: 'xarici, ilk dəfə', agent: 'VPN client/Linux', when: V },
+    { type: 'ticket', at: 15, ticket: 'T-809', prio: 'P4', real: true, title: 'Təchizatçı hesabı yeni ünvandan girib', body: 'Avtomatik siqnal: tex.servis hesabı əvvəl görünməyən ünvandan qoşulub.', when: 'happened:c_in' },
+    { id: 'end', type: 'step', at: 82, hostile: true, when: { not: stopped }, truth: 'Hücumçu istədiyi məlumatı apardı', meters: { data: -40, trust: -20 } },
+    // --- zərərsiz xırda işlər ---
+    { id: 'n_pw', type: 'login', at: -12, repeat: { every: 0.7, count: 6, jitter: 0.1 }, user: '{a}', device: '{a.host}', service: 'wms', target: 'WMS-01', ok: false },
+    { type: 'ticket', at: 0, ticket: 'T-801', prio: 'P3', real: false, title: 'Dalbadal uğursuz giriş', body: 'Avtomatik siqnal: {a} hesabı anbar proqramına 6 dəfə girə bilməyib.' },
+    { id: 'n_trip', type: 'login', at: -8, user: '{e}', ip: '{hotel}', service: 'vpn', target: 'DC-01', geo: 'xarici, otel şəbəkəsi', agent: 'VPN client' },
+    { type: 'ticket', at: 2, ticket: 'T-802', prio: 'P2', real: false, title: 'Xarici ölkədən VPN girişi', body: 'Avtomatik siqnal: {e} hesabı ilk dəfə xaricdən VPN-ə qoşulub.' },
+    { id: 'n_usb', type: 'usb', at: 3, device: '{c.host}', user: '{c}', label: 'KAMERA', serial: 'K204417' },
+    { type: 'ticket', at: 4, ticket: 'T-803', prio: 'P4', real: false, title: 'Xarici yaddaş qoşulub', body: 'EDR siqnalı: {c.host} cihazına yaddaş kartı taxılıb.' },
+    { id: 'n_bk', type: 'net', at: -470, device: 'DB-01', dst: '10.0.30.10', port: 873, mb: 3050, what: 'nightly backup job' },
+    { type: 'ticket', at: 7, ticket: 'T-804', prio: 'P3', real: false, title: 'DB-01 gecə 3 GB göndərib', body: 'Avtomatik siqnal: baza serverindən iş vaxtından kənar böyük köçürmə.' },
+    { id: 'n_remote', type: 'proc', at: 9, device: '{d.host}', proc: 'r1', name: 'uzaq-destek.exe', parent: '{d.host}/explorer.exe', cmd: 'uzaq-destek.exe --session {it}', path: 'C:\\Program Files\\UzaqDestek\\uzaq-destek.exe', user: '{it}', hash: '{tool}' },
+    { type: 'ticket', at: 10, ticket: 'T-805', prio: 'P2', real: false, title: 'Uzaqdan idarəetmə proqramı', body: 'EDR siqnalı: {d.host} cihazında başqa istifadəçinin adı ilə uzaqdan idarəetmə açılıb.' },
+    { id: 'n_mail', type: 'mail', at: 18, mail: 'n-supp', from: 'info@liman-tarif.example', fromName: 'Liman Tarifləri', ip: '{newIp}', to: ['{b}'], subject: 'TƏCİLİ: tariflər sabahdan dəyişir', spf: 'pass', dkim: 'pass', dmarc: 'pass', body: 'Hörmətli tərəfdaş,\n\nSabahdan yeni tariflər qüvvəyə minir. Cədvəl əlavədədir.\n\nLiman Tarifləri şöbəsi', attachments: [{ name: 'tarif_2031.pdf', hash: 'ab12ab12cd34cd34ef56ef56ab78ab78' }] },
+    { type: 'ticket', at: 19, ticket: 'T-806', prio: 'P3', real: false, title: 'Poçt filtri: "TƏCİLİ" sözü və əlavə', body: 'Avtomatik siqnal: {b} ünvanına yeni göndərəndən əlavəli məktub gəlib.' },
+    { id: 'n_up', type: 'web', at: 24, user: '{c}', domain: 'ofis-bulud.example', ip: '198.51.100.15', path: '/marketinq/sekiller', method: 'POST', mb: 520 },
+    { type: 'ticket', at: 25, ticket: 'T-807', prio: 'P3', real: false, title: 'Buluda 520 MB yükləmə', body: 'Avtomatik siqnal: {c} hesabı bulud xidmətinə böyük fayl yükləyib.' },
+    { id: 'n_scan', type: 'login', at: 5, repeat: { every: 5, count: 14 }, user: 'svc.scan', device: '{d.host}', service: 'file-share', target: 'FILE-01', ok: false, agent: 'ScanTool' },
+    { type: 'ticket', at: 31, ticket: 'T-808', prio: 'P3', real: false, title: 'svc.scan yenə girə bilmir', body: 'Avtomatik siqnal: skaner hesabı hər 5 dəqiqədən bir uğursuz giriş edir.' },
+  ],
+  reputation: [
+    { key: '{attIp}', kind: 'ip', verdict: 'unknown', note: 'Məlumat yoxdur.' },
+    { key: '{hotel}', kind: 'ip', verdict: 'clean', note: 'Otel şəbəkəsinin ünvanı.' },
+    { key: '{newIp}', kind: 'ip', verdict: 'clean', note: 'Limanın poçt serveri.' },
+    { key: 'liman-tarif.example', kind: 'domain', verdict: 'clean', age: '9 il', note: 'Limanın rəsmi tarif xidməti.' },
+    { key: '{dom}', kind: 'domain', verdict: 'unknown', age: '16 gün', note: 'Təzə domendir. Şikayət hələ yoxdur.' },
+    { key: '{c2}', kind: 'ip', verdict: 'unknown', note: 'İcarə serveri. Məlumat azdır.' },
+    { key: '{mal}', kind: 'hash', verdict: 'unknown', note: 'Heç bir bazada yoxdur.' },
+    { key: '{tool}', kind: 'hash', verdict: 'clean', note: 'Tanınmış uzaqdan dəstək proqramı, imzası düzgündür.' },
+    { key: 'ab12ab12cd34cd34ef56ef56ab78ab78', kind: 'hash', verdict: 'clean', note: 'Adi PDF.' },
+    { key: 'poct-qutusu.example', kind: 'domain', verdict: 'clean', age: '10 il', note: 'Pulsuz poçt xidməti. Hər kəs burada qutu aça bilər.' },
+  ],
+  dialogs: [
+    { who: '{victim}', open: 'Salam, eşidirəm.', nodes: [
+      { id: 'rule', q: 'Poçtunda məktubları başqa ünvana yönləndirən qayda qurmusan?', when: A, a: 'Yox. Qayda nədir, onu da bilmirəm. Poçtu yalnız ofisdən açıram.', ev: 'v_says' },
+      { id: 'soft', q: 'Son günlər kompüterinə yeni proqram yükləmisən?', when: B, a: 'Yox, deyəsən... Yükləməmişəm.', aPerson: 'Hə, səhər pulsuz bir proqram tapdım, sənədi çevirmək üçün. İT-dən soruşmalı idim, bilirəm.', ev: 'v_says', evPerson: true },
+      { id: 'day', q: 'Bu gün işdə qeyri-adi nəsə olub?', a: 'Elə bir şey yoxdur. Adi gündür.' },
+    ] },
+    { who: '{a}', open: 'Salam!', nodes: [{ id: 'pw', q: 'Anbar proqramına girə bilməyən sən idin?', a: 'Hə, klaviaturada böyük hərf düyməsi açıq qalmışdı. İndi girmişəm.', ev: 'a_says' }] },
+    { who: '{e}', open: 'Salam, səsim gəlir? Oteldəyəm.', nodes: [{ id: 'trip', q: 'VPN-ə xaricdən qoşulan sənsən?', a: 'Hə, sərgidəyəm, cümə günü qayıdıram. Kadrlara ezamiyyət yazmışdım.', ev: 'e_says' }] },
+    { who: '{c}', open: 'Marketinq, buyurun.', nodes: [{ id: 'both', q: 'Yaddaş kartı taxıb buluda böyük fayl yükləmisən?', a: 'Hə, anbarın yeni şəkilləri. Şirkətin kamerası, bizim rəsmi bulud qovluğu.', ev: 'c_says' }] },
+    { who: '{d}', open: 'Kadrlar, eşidirəm.', nodes: [
+      { id: 'it', q: 'Kompüterinə uzaqdan qoşulan kimdir?', a: 'İT-dən {it.first}. Skaneri düzəldir, özüm çağırmışam.', ev: 'd_says' },
+      { id: 'trip', q: '{e.name} ezamiyyətdədir?', a: 'Bəli, cüməyə qədər sərgidədir. Əmr var.', ev: 'd_trip' },
+    ] },
+    { who: '{b}', open: 'Logistika.', nodes: [{ id: 'tar', q: 'Liman tarifləri barədə məktub gözləyirdin?', a: 'Hə, hər il bu vaxt göndərirlər. Həmişə də son gün.', ev: 'b_says' }] },
+    { who: '{it}', open: 'İT.', nodes: [
+      { id: 'scan', q: 'svc.scan hesabı yenə girə bilmir.', a: 'Bilirəm, indi {d.first} ilə onu düzəldirəm. Parol yenilənib, proqramda köhnəsidir.', ev: 'it_scan' },
+      { id: 'bk', q: 'Baza serveri gecə 3 GB göndərib. Planlıdır?', a: 'Gecə nüsxəsidir, BKP-01-ə. Hər gecə belədir.', ev: 'it_bk' },
+      { id: 'vendor', q: 'Təchizatçının bu gün planlı işi var?', a: 'Yox. Olanda əvvəlcədən yazırlar, bu gün heç nə yoxdur.', ev: 'it_vendor' },
+    ] },
+  ],
+  evidence: [
+    { ev: 'a_in', label: 'Poçta yad ünvandan giriş', where: 'SIEM və Hesab idarəetməsi', skill: 'account', when: A },
+    { ev: 'a_rule', label: 'Kənara yönləndirmə qaydası', where: 'SIEM', skill: 'log', when: A },
+    { ev: 'b_proc', label: 'Yükləmələr qovluğundan işləyən imzasız proqram', where: 'EDR', skill: 'endpoint', when: B },
+    { ev: 'b_beacon', label: 'Bərabər aralıqla kənara əlaqə', where: 'SIEM və EDR', skill: 'network', when: B },
+    { ev: 'c_in', label: 'Təchizatçı hesabının yad ünvandan girişi', where: 'SIEM və Hesab idarəetməsi', skill: 'account', when: V },
+    { ev: 'it_vendor', label: 'İT-nin sözü: planlı iş yoxdur', where: 'Söhbət', skill: 'decision', when: V },
+  ],
+  goals: [
+    { id: 'stop', label: 'Yeganə həqiqi hücumu tapıb dayandırdın', why: 'Doqquz tiketdən biri idi, həm də ən aşağı prioritetlisi. Prioriteti maşın qoyur, qərarı sən verirsən.', when: stopped, must: true, phase: 'contain', skill: 'decision' },
+    { id: 'before', label: 'Hücumçu məqsədinə çatmamışdı', why: 'Növbənin sonunda tapılan hücum da tapılıb, amma vaxt itkisi məlumat itkisidir.', when: { not: 'happened:end' }, must: true, phase: 'detect', skill: 'log' },
+    { id: 'src', label: 'Mənbəyə yol bağlanıb', why: 'Hesabı və ya cihazı düzəldəndən sonra yolu da bağlayırlar ki, eyni şey sabah təkrarlanmasın.', when: { any: ['ipBlocked:{attIp}', 'ipBlocked:{c2}', 'domainBlocked:{dom}'] }, must: false, phase: 'eradicate', skill: 'network' },
+    { id: 'benign', label: 'Zərərsiz tiketlərin ən azı çoxunu düzgün bağladın', why: 'Ezamiyyətdəki işçinin girişi də "xaricdən"dir. Kontekst olmadan hər siqnal hücuma oxşayır.', when: { all: ['closed:T-802:false', 'closed:T-805:false', 'closed:T-804:false', 'closed:T-807:false'] }, must: false, phase: 'analyze', skill: 'decision' },
+    { id: 'real', label: 'Həqiqi tiketi real hadisə kimi yazdın', why: 'Növbəti növbə bu qeydi oxuyacaq.', when: 'closed:T-809:real', must: false, phase: 'lessons', skill: 'decision' },
+  ],
+  lose: [{ when: 'happened:end', text: 'Hücum xırda tiketlərin arasında itdi. Hücumçu istədiyi məlumatı sakitcə apardı.' }],
+  hints: [
+    { until: { any: ['pinned:a_rule', 'pinned:a_in', 'pinned:b_proc', 'pinned:b_beacon', 'pinned:c_in'] }, ask: 'Hansı tiketi heç kim sənə izah edə bilmir?', tool: 'Hər tiketdəki adama zəng et, sonra dediyini loglarla tutuşdur.', place: 'Prioriteti ən aşağı olan tiketlərə də bax. İzahı olmayan bir dənə qalacaq.' },
+    { until: stopped, ask: 'Hücumçunun əlində indi nə var: parol, sessiya, yoxsa cihaz?', tool: 'Hesabdırsa, Hesab idarəetməsi. Cihazdırsa, EDR.', place: 'Əvvəlki növbələri xatırla: bir şeyi bağlamaq çatmırdı, ikincisi də var idi.' },
+  ],
+  report: {
+    story: [
+      { text: 'Səkkiz tiketin arxasında adi iş günü dururdu: unudulmuş parol, ezamiyyət, printer, gecə nüsxəsi.' },
+      { text: 'Doqquzuncusu hücum idi. Bir işçinin köhnə parolu ilə poçtuna girib bütün məktubların surətini kənara göndərirdilər.', when: A },
+      { text: 'Doqquzuncusu hücum idi. İşçinin yüklədiyi pulsuz proqramın içində gizli hissə var idi və o, kənardan əmr gözləyirdi.', when: B },
+      { text: 'Doqquzuncusu hücum idi. Kənar təchizatçının oğurlanmış hesabı ilə bazadan məlumat çıxarılırdı.', when: V },
+    ],
+    why: 'Növbənin çoxu belə keçir: səs-küy çox, hücum az. Hər siqnala eyni sualı verirsən: bunun adi izahı varmı və o izahı kim təsdiqləyir? İzahı olmayan qalır, onu araşdırırsan. Siqnalın rəngi yox, izahın olmaması səni oraya aparmalıdır.',
+    real: 'Real SOC-da bir növbədə onlarla, bəzən yüzlərlə siqnal olur və onların bir hissəsi avtomatik bağlanır. Analitiklər bir-birinin qeydlərini oxuyur. Bu növbəni təkrar oynasan, həqiqi hücum başqa cür ola bilər.',
+    sample: 'Tiketlərin çoxunun adi izahı var idi və işçilər bunu təsdiqlədi, loglar da uyğun gəlirdi. Bir tiketin izahı yox idi: heç kim onu etdiyini demədi və əlaqə tanımadığımız ünvana gedirdi. Onu araşdırıb girişi bağladım, çünki prioritetin aşağı olması zərərsiz olması demək deyil.',
+  },
+}

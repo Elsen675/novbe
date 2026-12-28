@@ -423,6 +423,7 @@ export class Sim {
         this.log(t, e.source, e.event, { user: e.user, host: e.host, ip: e.ip, domain: e.domain, msg: e.msg, ev })
         return true
       case 'ticket':
+        if (this.tickets.some((k) => k.id === e.ticket)) return false
         this.tickets.push({ id: e.ticket, t, title: e.title, body: e.body, prio: e.prio, real: e.real, status: 'new', notes: [] })
         return true
       case 'call':

@@ -11,5 +11,7 @@
 
 - Mərhələ 5: Hadisə 4 və 5, firewall, kart logları, rəhbər dialoqları
 
+- Mərhələ 6: Hadisə 6, qapı bağlantıları, final növbə, ehtiyat nüsxələr
+
 ## Qalıb
-- Mərhələ 6–7
+- Mərhələ 7: cila

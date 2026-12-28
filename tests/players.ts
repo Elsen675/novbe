@@ -53,6 +53,25 @@ export const GOOD: Record<string, P> = {
     s.act({ type: 'talk', who: 'rehber', node: 'fact', person: true }); s.act({ type: 'talk', who: r('hr'), node: 'plan', person: false })
     close(s, { 'T-601': 'real', 'T-602': 'false', 'T-603': 'false' })
   },
+  h6: (s, r, p) => {
+    until(s, 10)
+    s.act({ type: 'cutSeg', seg: 'server' }); s.act({ type: 'cutSeg', seg: 'backup' })
+    s.act({ type: 'resetPw', user: 'adm.server' }); s.act({ type: 'killSessions', user: 'adm.server' })
+    if (r('door') === 'door_device') { s.act({ type: 'isolate', device: p('eu').host! }); s.act({ type: 'reimage', device: p('eu').host! }) }
+    else { s.act({ type: 'resetPw', user: r('acct') }); s.act({ type: 'killSessions', user: r('acct') }) }
+    until(s, 16)
+    s.act({ type: 'talk', who: 'rehber', node: 'risk', person: true })
+    s.act({ type: 'restore', backup: 'FILE-B' })
+    s.act({ type: 'joinSeg', seg: 'server' })
+    close(s, { 'T-701': 'false', 'T-702': 'real', 'T-703': 'false', 'T-704': 'real' })
+  },
+  final: (s, r, p) => {
+    until(s, 32)
+    const v = r('variant'), u = v === 'teref' ? 'tex.servis' : r('victim')
+    if (v === 'proses') { s.act({ type: 'isolate', device: p('victim').host! }); s.act({ type: 'blockDomain', domain: r('dom') }) }
+    else { s.act({ type: 'resetPw', user: u }); s.act({ type: 'killSessions', user: u }); s.act({ type: 'blockIp', ip: r('attIp') }) }
+    close(s, { ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`T-80${n}`, 'false' as const])), 'T-809': 'real' })
+  },
 }
 
 export function blockEverything(s: Sim) {

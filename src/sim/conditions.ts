@@ -32,6 +32,8 @@ export const PREDICATES: Record<string, Pred> = {
   usbTaken: (s, d) => !!s.devices[d]?.usbTaken,
   procAlive: (s, p) => s.procAlive(p),
   segCut: (s, g) => s.cutSegs.has(g as 'ofis'),
+  /** IP-dən cihaza yol açıqdır */
+  reach: (s, ip, d) => s.reachable(ip, d),
   backupSafe: (s) => s.backupSafe(),
   backupsLeft: (s, srv) => s.backups.some((b) => b.server === srv && !b.wiped && !b.tainted),
   scrub: (s) => s.web.scrubAt !== null,

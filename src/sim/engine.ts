@@ -244,8 +244,7 @@ export class Sim {
     return true
   }
   procAlive(key: string): boolean {
-    const p = this.procs.find((x) => x.key === key)
-    return !!p && p.end === null && !this.devices[p.device]?.off
+    return this.procs.some((p) => p.key === key && p.end === null && !this.devices[p.device]?.off && !this.devices[p.device]?.busyWith)
   }
   domainBlocked(d: string): boolean {
     for (const b of this.blockedDomains) if (d === b || d.endsWith(`.${b}`)) return true
@@ -387,7 +386,7 @@ export class Sim {
         if (this.files.some((f) => f.device === e.device && f.hash === e.hash && f.quarantined)) return false
         const parent = e.parent ? this.procs.find((p) => p.key === e.parent) : undefined
         this.procs.push({ key: e.proc, pid: (this.pid += 4), device: e.device, name: e.name, parent: e.parent, cmd: e.cmd, user: e.user, hash: e.hash, signed: e.signed, path: e.path ?? `C:\\Program Files\\${e.name}`, start: t, end: null, hostile, ev })
-        this.log(t, 'edr', 'process_start', { user: e.user, host: e.device, ip: d.ip, ev, msg: `image=${e.name} parent=${parent?.name ?? 'explorer.exe'} signed=${e.signed ? 'yes' : 'no'} sha=${e.hash.slice(0, 12)} cmd="${e.cmd}"` })
+        this.log(t, 'edr', 'process_start', { user: e.user, host: e.device, ip: d.ip, ev, msg: `image=${e.name} parent=${parent?.name ?? 'service-host.exe'} signed=${e.signed ? 'yes' : 'no'} sha=${e.hash.slice(0, 12)} cmd="${e.cmd}"` })
         return true
       }
       case 'file': {

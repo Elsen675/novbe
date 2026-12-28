@@ -7,5 +7,7 @@
 
 - Mərhələ 3: Hazırlıq və Hadisə 1, tiket/SIEM/poçt/hesab/xəritə/reputasiya/telefon/dəftər, təlimat, lüğət, hesabat, yaddaş, README, Playwright testi
 
+- Mərhələ 4: Hadisə 2 və 3, EDR, fiziki hərəkətlər
+
 ## Qalıb
-- Mərhələ 4–7
+- Mərhələ 5–7

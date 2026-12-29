@@ -15,6 +15,8 @@
 
 - Mərhələ 7: səs, ayarlar, ekranların yoxlanması, hər növbə üçün brauzer testi (bütün alətlər açılır, konsol xətası və xarici sorğu yoxdur)
 
+- Qrafika yeniləndi: teksturalar, pəncərədən gün işığı, yumşaq kölgələr, yeni mebel və insan modelləri, otaq bəzəkləri. 20–50 çəkim, ~180 min üçbucaq
+
 ## Qalıb
 - Real Iris Xe noutbukda FPS ölçmək (Fasilə → "Kadr sayını (FPS) göstər", hədəf 45+)
 - Windows-da `npm install` və `npm run dev` yoxlaması (bu mühit Linux-dur)

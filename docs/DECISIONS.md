@@ -11,3 +11,5 @@
 - Server otağı "Tez keçid" siyahısında yoxdur: ora kartla açılan qapıdan piyada girilir.
 - Səslər (server uğultusu, telefon, klaviatura, xəbərdarlıq) Web Audio ilə kodda yaranır, səs faylı yoxdur.
 - Hesabatda oyunçunun heç görmədiyi işə "✓" yazılmır: məsələn, bərpa edilməyibsə, "bərpa pozulmayıb" məqsədi göstərilmir.
+- Yumşaq kölgə və lampa işığı oyun açılanda bir dəfə hesablanıb bir teksturaya yazılır (`src/office/materials.ts`): ekran effekti (SSAO) işlədilmir, zəif videokarta yük düşmür.
+- Fiziki materiallar və əks olunma yalnız "Yüksək" keyfiyyətdədir; "Orta" eyni modelləri ucuz materialla göstərir.

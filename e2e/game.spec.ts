@@ -106,7 +106,7 @@ test('3D ofis büdcəyə sığır və hərəkət işləyir', async ({ page }) =>
     await page.waitForTimeout(1200)
     const t = await page.locator('.fps').innerText()
     const [, calls, tri] = /· (\d+) çəkim · (\d+) min/.exec(t)!
-    expect(Number(calls), t).toBeLessThan(150)
-    expect(Number(tri), t).toBeLessThan(200)
+    expect(Number(calls), t).toBeLessThan(180) // QRAFIKA_SPEC bölmə 6, "Orta"
+    expect(Number(tri), t).toBeLessThan(450)
   }
 })

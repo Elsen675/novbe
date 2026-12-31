@@ -20,3 +20,13 @@
 ## Qalıb
 - Real Iris Xe noutbukda FPS ölçmək (Fasilə → "Kadr sayını (FPS) göstər", hədəf 45+)
 - Windows-da `npm install` və `npm run dev` yoxlaması (bu mühit Linux-dur)
+
+# Qrafika yeniləməsi (docs/QRAFIKA_SPEC.md)
+
+- [x] Mərhələ 0: `npm run shots -- <ad>` və dəyişiklikdən əvvəlki 8 kadr (`docs/shots/evvel/`, Yüksək və Orta)
+- [ ] Mərhələ 1: SOC sınaq kəsiyi. Blender (`pip install bpy==5.3.1`) lazımdır, hələ quraşdırılmayıb
+- [ ] Mərhələ 2: işıq və materiallar
+- [ ] Mərhələ 3: mebel və avadanlıq
+- [ ] Mərhələ 4: insanlar
+- [ ] Mərhələ 5: otaqların həyatı və son işləmə
+- [ ] Mərhələ 6: cila

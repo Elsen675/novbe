@@ -11,7 +11,7 @@ import { aim, spots, tension, visibleState, type Spot, type Use } from './intera
 import { CHAIRS, collide, CORR0, CORR1, D, DESKS, FLOOR_BOXES, GLASS, H, KEYBOARDS, LAMPS, MONITORS, MUGS, PHONES, PLANTS, RACKS, roomAt, ROOMS, SOC_CHAIR, SOC_DESK, STATIC_BOXES, W, type Box, type Put } from './layout'
 import { detail, material, type MatOpt } from './materials'
 import { armchairGeo, BODY, chairGeo, deskLampGeo, keyboardGeo, laptopGeo, monitorGeo, mugGeo, phoneGeo, plantGeo, sofaGeo } from './models'
-import { player, stats } from './state'
+import { player, shots, stats } from './state'
 import { artTexture, boardTexture, drawWallMap, seaTexture, signTexture, statusTexture } from './textures'
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), E = new THREE.Euler(0, 0, 0, 'YXZ'), C = new THREE.Color()
@@ -423,6 +423,13 @@ function Player({ sim, doorOpen, onUse }: { sim: Sim; doorOpen: boolean; onUse: 
       ;[player.x, player.z] = collide(player.x + (-sin * f + cos * s) * v, player.z + (-cos * f - sin * s) * v, doorOpen)
       bob.current += dt * 9
     }
+    if (shots.cam) {
+      const c = shots.cam
+      ;[player.x, player.z, player.yaw, player.pitch] = [c.x, c.z, c.yaw, c.pitch]
+      camera.position.set(c.x, c.y, c.z)
+      camera.rotation.set(c.pitch, c.yaw, 0, 'YXZ')
+      return
+    }
     camera.position.set(player.x, 1.62 + (g.settings.bob && (f || s) ? Math.sin(bob.current) * 0.022 : 0), player.z)
     camera.rotation.set(player.pitch, player.yaw, 0, 'YXZ')
     const cp = Math.cos(player.pitch)
@@ -443,6 +450,7 @@ function Stats() {
   useFrame((_, dt) => {
     stats.calls = gl.info.render.calls
     stats.triangles = gl.info.render.triangles
+    shots.frames++
     const a = acc.current
     a.n++; a.t += dt
     if (a.t > 0.5) { stats.fps = Math.round(a.n / a.t); a.n = 0; a.t = 0 }
@@ -534,7 +542,7 @@ export function Office() {
         aria-label="Ofis"
       >
         <color attach="background" args={['#cfdfe2']} />
-        <PerformanceMonitor bounds={() => [45, 75]} onDecline={() => setScale((s) => Math.max(0.6, s - 0.1))} onIncline={() => setScale((s) => Math.min(1, s + 0.1))} flipflops={4}>
+        <PerformanceMonitor bounds={() => [45, 75]} onDecline={() => !shots.on && setScale((s) => Math.max(0.6, s - 0.1))} onIncline={() => setScale((s) => Math.min(1, s + 0.1))} flipflops={4}>
           <Scene onUse={onUse} doorOpen={doorOpen} />
         </PerformanceMonitor>
       </Canvas>

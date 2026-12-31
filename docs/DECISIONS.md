@@ -13,3 +13,4 @@
 - Hesabatda oyunçunun heç görmədiyi işə "✓" yazılmır: məsələn, bərpa edilməyibsə, "bərpa pozulmayıb" məqsədi göstərilmir.
 - Yumşaq kölgə və lampa işığı oyun açılanda bir dəfə hesablanıb bir teksturaya yazılır (`src/office/materials.ts`): ekran effekti (SSAO) işlədilmir, zəif videokarta yük düşmür.
 - Fiziki materiallar və əks olunma yalnız "Yüksək" keyfiyyətdədir; "Orta" eyni modelləri ucuz materialla göstərir.
+- Ekran şəkilləri JPEG-dir (repo şişməsin); `?shots=1` olmadan köməkçi heç nə etmir.

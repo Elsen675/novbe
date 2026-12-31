@@ -9,7 +9,7 @@ import { SettingsForm } from './Overlays'
 
 export function Menu() {
   const { save, newGame, resume, start, open } = useGame()
-  const [tab, setTab] = useState<'shifts' | 'skills' | 'settings'>('shifts')
+  const [tab, setTab] = useState<'shifts' | 'skills' | 'settings' | 'credits'>('shifts')
   const cur = save?.current && scenarioById(save.current.id)
   const done = (id: string) => !!save?.results[id]?.win || (!!save?.results[id] && scenarioById(id)!.tutorial)
   const nextUp = SCENARIOS.find((s) => !done(s.id))
@@ -27,7 +27,7 @@ export function Menu() {
         <p className="muted small">Hər şey simulyasiyadır. Şirkət, adamlar və ünvanlar uydurmadır, internetə heç nə göndərilmir.</p>
       </div>
       <div className="menu-right">
-        <div className="tabs"><button aria-pressed={tab === 'shifts'} onClick={() => setTab('shifts')}>Növbələr</button><button aria-pressed={tab === 'skills'} onClick={() => setTab('skills')}>Bacarıq vərəqi</button><button aria-pressed={tab === 'settings'} onClick={() => setTab('settings')}>Ayarlar</button><button onClick={() => open({ kind: 'glossary' })}>Lüğət</button></div>
+        <div className="tabs"><button aria-pressed={tab === 'shifts'} onClick={() => setTab('shifts')}>Növbələr</button><button aria-pressed={tab === 'skills'} onClick={() => setTab('skills')}>Bacarıq vərəqi</button><button aria-pressed={tab === 'settings'} onClick={() => setTab('settings')}>Ayarlar</button><button onClick={() => open({ kind: 'glossary' })}>Lüğət</button><button aria-pressed={tab === 'credits'} onClick={() => setTab('credits')}>Müəlliflər</button></div>
         {tab === 'shifts' && <ol className="shifts">{SCENARIOS.map((s, i) => {
           const r = save?.results[s.id]
           const openable = (i === 0 || SCENARIOS.slice(0, i).every((x) => done(x.id)))
@@ -43,6 +43,12 @@ export function Menu() {
           return <div key={k}><span>{SKILL_NAMES[k]}</span><div className="meter"><i style={{ width: `${b ? (a / b) * 100 : 0}%` }} /></div><small>{b ? `${a} / ${b}` : 'hələ yoxlanmayıb'}</small></div>
         })}<p className="muted">Hər növbədə tapdığın dəlillər və gördüyün işlər burada yığılır.</p></div>}
         {tab === 'settings' && <SettingsForm />}
+        {tab === 'credits' && <dl className="kv">
+          <dt>İnsan modelləri və hərəkətləri</dt><dd>Microsoft Rocketbox Avatar Library, © 2020 Microsoft, MIT lisenziyası (<a href={`${import.meta.env.BASE_URL}licenses/rocketbox.txt`} target="_blank" rel="noreferrer">mətni</a>)</dd>
+          <dt>Şriftlər</dt><dd>IBM Plex, © IBM Corp., SIL Open Font License 1.1</dd>
+          <dt>3D qrafika</dt><dd>three.js, React Three Fiber, MIT</dd>
+          <dt>Mebel, bina, teksturalar və işıq</dt><dd>Bu oyun üçün Blender-də hazırlanıb</dd>
+        </dl>}
       </div>
     </main>
   )

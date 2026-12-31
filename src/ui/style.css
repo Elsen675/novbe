@@ -55,6 +55,7 @@ code, kbd { font-family: var(--mono); font-size: 14px; background: rgb(15 94 115
 .topbar .ring { background: #f0b35a; border-color: #f0b35a; color: #1b2b31; animation: ring 1s infinite; } @keyframes ring { 50% { opacity: .65; } }
 .view { position: relative; flex: 1; min-height: 0; }
 .office { position: absolute !important; inset: 0; cursor: crosshair; }
+.office-loading { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 10px; background: var(--deep); color: #e6eef0; } .office-loading p { font-size: 20px; margin: 0; } .office-loading progress { width: 280px; accent-color: #7fc4d2; } .office-loading span { font-variant-numeric: tabular-nums; opacity: .8; }
 .cross { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgb(0 0 0 / .45); pointer-events: none; }
 .prompt { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); pointer-events: none; } .prompt:not(:empty) { background: rgb(18 48 58 / .9); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 17px; } .prompt kbd { background: #f0b35a; color: #1b2b31; font-weight: 600; }
 .fps { position: absolute; right: 10px; bottom: 8px; background: rgb(0 0 0 / .6); color: #fff; padding: 2px 8px; }

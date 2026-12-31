@@ -24,9 +24,10 @@
 # Qrafika yeniləməsi (docs/QRAFIKA_SPEC.md)
 
 - [x] Mərhələ 0: `npm run shots -- <ad>` və dəyişiklikdən əvvəlki 8 kadr (`docs/shots/evvel/`, Yüksək və Orta)
-- [ ] Mərhələ 1: SOC sınaq kəsiyi. Blender (`pip install bpy==5.3.1`) lazımdır, hələ quraşdırılmayıb
-- [ ] Mərhələ 2: işıq və materiallar
-- [ ] Mərhələ 3: mebel və avadanlıq
-- [ ] Mərhələ 4: insanlar
-- [ ] Mərhələ 5: otaqların həyatı və son işləmə
-- [ ] Mərhələ 6: cila
+- [x] Mərhələ 1–6: SOC, işıq və materiallar, mebel və server otağı, insanlar, otaqların həyatı və son işləmə, cila
+  - Yekun kadrlar: `docs/shots/son/`, əvvəlki hal: `docs/shots/evvel/`, ölçülər: `docs/shots/son/olculer.json`
+  - Üçbucaq və çəkim hədləri `e2e/limits.spec.ts` ilə yoxlanır (Aşağı, Orta, Yüksək)
+  - Bişirmə: `npm run art` (Blender yalnız bunun üçün lazımdır)
+
+Qrafikadan qalan:
+- Real Iris Xe noutbukda "Orta" rejimdə FPS (hədəf 45+) və ilk yüklənmə vaxtı (hədəf 6 saniyədən az). İnkişaf mühitində videokart yoxdur, ölçülməyib.

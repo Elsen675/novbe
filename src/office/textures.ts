@@ -39,50 +39,6 @@ export function statusTexture(icon: string, text: string, bg: string): THREE.Can
 }
 
 /** Pəncərədən görünən dəniz və liman */
-export function seaTexture(): THREE.CanvasTexture {
-  return canvas(4096, 768, (g) => {
-    const lin = (y0: number, y1: number, ...c: string[]) => { const s = g.createLinearGradient(0, y0, 0, y1); c.forEach((v, i) => s.addColorStop(i / (c.length - 1), v)); return s }
-    const HZ = 430
-    g.fillStyle = lin(0, HZ, '#5fa3cf', '#a9d0e4', '#f7ead2')
-    g.fillRect(0, 0, 4096, HZ)
-    let r = 11
-    const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647
-    for (let c = 0; c < 16; c++) { // buludlar
-      const x = rnd() * 4096, y = 60 + rnd() * 210, s = 40 + rnd() * 70
-      for (let i = 0; i < 14; i++) {
-        const px = x + (rnd() - 0.5) * s * 6, py = y + (rnd() - 0.6) * s * 0.6, pr = s * (0.4 + rnd() * 0.7)
-        const q = g.createRadialGradient(px, py, 0, px, py, pr)
-        q.addColorStop(0, 'rgba(255,252,246,.42)'); q.addColorStop(1, 'rgba(255,252,246,0)')
-        g.fillStyle = q; g.fillRect(px - pr, py - pr, pr * 2, pr * 2)
-      }
-    }
-    for (const [c, h, k] of [['#b9cdd0', 60, 0.004], ['#93b0b5', 36, 0.007]] as const) { // uzaq sahil
-      g.fillStyle = c; g.beginPath(); g.moveTo(0, HZ)
-      for (let x = 0; x <= 4096; x += 16) g.lineTo(x, HZ - h * (0.45 + 0.35 * Math.sin(x * k) + 0.2 * Math.sin(x * k * 3.1 + 2)))
-      g.lineTo(4096, HZ); g.fill()
-    }
-    g.fillStyle = lin(HZ, 768, '#a8d0d4', '#4f97a8', '#2b6c81')
-    g.fillRect(0, HZ, 4096, 338)
-    for (let i = 0; i < 900; i++) { const y = HZ + 3 + rnd() ** 1.6 * 330, w = 8 + (y - HZ) * 0.35 * rnd(); g.fillStyle = `rgba(255,255,255,${0.1 + rnd() * 0.25})`; g.fillRect(rnd() * 4096, y, w, 1 + (y - HZ) / 150) }
-    // liman: konteynerlər və kranlar
-    g.fillStyle = '#8b8f8a'; g.fillRect(120, HZ + 2, 1250, 22); g.fillRect(2500, HZ + 2, 900, 22)
-    const cols = ['#c0593a', '#3b7f94', '#d9a441', '#6d7f86', '#e6dfd0', '#497a5c']
-    for (const [x0, n] of [[150, 30], [2540, 20]] as const) for (let i = 0; i < n; i++) for (let k = 0; k < 1 + Math.floor(rnd() * 4); k++) {
-      g.fillStyle = cols[Math.floor(rnd() * 6)]!; g.fillRect(x0 + i * 38, HZ + 2 - (k + 1) * 15, 36, 14)
-      g.fillStyle = 'rgba(0,0,0,.13)'; for (let s = 3; s < 36; s += 5) g.fillRect(x0 + i * 38 + s, HZ + 2 - (k + 1) * 15, 1.5, 14)
-    }
-    for (const x of [330, 640, 980, 2700, 3080]) {
-      g.strokeStyle = '#c65f3c'; g.lineWidth = 7
-      g.beginPath(); g.moveTo(x, HZ + 4); g.lineTo(x + 8, HZ - 130); g.moveTo(x + 74, HZ + 4); g.lineTo(x + 66, HZ - 130); g.moveTo(x - 110, HZ - 130); g.lineTo(x + 130, HZ - 130); g.moveTo(x + 4, HZ - 60); g.lineTo(x + 70, HZ - 60); g.stroke()
-      g.lineWidth = 3; g.beginPath(); g.moveTo(x - 105, HZ - 130); g.lineTo(x + 38, HZ - 180); g.lineTo(x + 126, HZ - 130); g.moveTo(x - 60, HZ - 130); g.lineTo(x - 60, HZ - 70); g.stroke()
-    }
-    // gəmi
-    g.fillStyle = '#34505c'; g.beginPath(); g.moveTo(1690, HZ + 8); g.lineTo(2210, HZ + 8); g.lineTo(2180, HZ + 52); g.lineTo(1725, HZ + 52); g.fill()
-    g.fillStyle = '#b3482f'; g.fillRect(1722, HZ + 44, 461, 9)
-    g.fillStyle = '#f2efe6'; g.fillRect(2110, HZ - 48, 62, 56); g.fillStyle = '#34505c'; g.fillRect(2116, HZ - 40, 50, 9); g.fillRect(2130, HZ - 68, 18, 20)
-    for (let i = 0; i < 10; i++) for (let k = 0; k < 1 + (i * 7) % 3; k++) { g.fillStyle = cols[(i * 5 + k) % 6]!; g.fillRect(1725 + i * 37, HZ - 9 - k * 17, 35, 16) }
-  })
-}
 /** Divar şəkilləri: mücərrəd dəniz mənzərələri */
 export function artTexture(n: number): THREE.CanvasTexture {
   return canvas(384, 256, (g) => {
@@ -102,6 +58,14 @@ export function boardTexture(): THREE.CanvasTexture {
     g.strokeStyle = '#33464e'; g.beginPath(); g.moveTo(184, 85); g.lineTo(254, 85); g.moveTo(330, 124); g.lineTo(330, 204); g.moveTo(256, 245); g.lineTo(186, 245); g.stroke()
     ;['#f2d16b', '#f0a58a', '#a9d3c0', '#f2d16b', '#a9cfe0', '#f0a58a'].forEach((c, i) => { g.fillStyle = c; g.fillRect(470 + (i % 3) * 88, 50 + Math.floor(i / 3) * 96, 72, 72); g.fillStyle = 'rgba(40,50,55,.5)'; for (let k = 0; k < 3; k++) g.fillRect(480 + (i % 3) * 88, 68 + Math.floor(i / 3) * 96 + k * 15, 52 - k * 10, 4) })
     g.strokeStyle = '#3f7a58'; g.beginPath(); g.moveTo(470, 340); g.lineTo(540, 320); g.lineTo(610, 330); g.lineTo(720, 280); g.stroke()
+  })
+}
+
+/** Təlimat qovluğunun etiketi */
+export function labelTexture(): THREE.CanvasTexture {
+  return canvas(512, 272, (g) => {
+    g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, 512, 272); g.fillStyle = '#c2542c'; g.fillRect(0, 0, 512, 34)
+    g.fillStyle = '#26343a'; g.textAlign = 'center'; g.font = `700 74px ${FONT}`; g.fillText('TƏLİMAT', 256, 150); g.font = `500 34px ${FONT}`; g.fillText('SOC növbəsi', 256, 210)
   })
 }
 

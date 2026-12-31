@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "shots": "npm run build && node tools/shots.mjs"
+    "shots": "npm run build && node tools/shots.mjs",
+    "art": "sh tools/art/all.sh"
   },
   "engines": {
     "node": ">=22.12"
@@ -20,6 +21,8 @@
     "@fontsource/ibm-plex-sans": "^6.0.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.188.0",
@@ -27,6 +30,7 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
@@ -36,5 +40,10 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "postprocessing": {
+      "three": "$three"
+    }
   }
 }
